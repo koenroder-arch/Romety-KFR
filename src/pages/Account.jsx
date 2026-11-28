@@ -28,6 +28,7 @@ import { toast } from 'sonner';
 import { COUNTRIES, countryName } from '@/lib/countries';
 import { trNow } from '@/lib/LanguageContext';
 import { dt } from '@/lib/displayText';
+import { TERMS_URL, PRIVACY_URL } from '@/lib/legalLinks';
 import { fetchActiveCheckIns, fetchActiveDestinations, fetchProfilesForCountry } from '@/lib/dataQueries';
 
 // Engelse versie van de veelgestelde vragen op de Account-pagina
@@ -1448,6 +1449,31 @@ export default function Account() {
                 </div>
               )}
             </div>
+          ))}
+        </div>
+
+        {/* ── Voorwaarden en privacy (openen in de browser) ── */}
+        <div className="rounded-[22px] overflow-hidden" style={{ background: cardBg, border: cardBorder, boxShadow: cardShadow }}>
+          {[
+            { href: TERMS_URL, label: trNow('Algemene Voorwaarden', 'Terms and Conditions') },
+            { href: PRIVACY_URL, label: trNow('Privacyverklaring', 'Privacy Policy') },
+          ].map((item, i) => (
+            <a
+              key={item.href}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full flex items-center justify-between p-4 active:opacity-70 transition-opacity"
+              style={{ borderBottom: i === 0 ? divider : 'none' }}
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#FF4B72]/15 text-[#FF4B72]">
+                  <FileText className="w-4 h-4" />
+                </div>
+                <p className={`text-sm font-bold ${textMain}`}>{item.label}</p>
+              </div>
+              <ChevronRight className="w-4 h-4" style={{ color: textSub }} />
+            </a>
           ))}
         </div>
 

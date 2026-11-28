@@ -9,6 +9,7 @@ import { T as GlobalT } from '@/lib/translations';
 import { toast } from 'sonner';
 import { COUNTRIES, countryName } from '@/lib/countries';
 import { dt, dtList } from '@/lib/displayText';
+import { TERMS_URL, PRIVACY_URL } from '@/lib/legalLinks';
 
 const AVATAR_CATEGORIES = {
   'Zoogdieren': [
@@ -469,7 +470,7 @@ export default function Onboarding() {
                 className="mt-1 w-5 h-5 rounded border-white/10 text-pink-500 bg-white/5 focus:ring-pink-500 cursor-pointer"
               />
               <label htmlFor="terms" className="text-xs text-white/70 leading-relaxed cursor-pointer select-none">
-                {tr('Ik bevestig dat ik', 'I confirm that I am')} <strong>{tr('18 jaar of ouder', '18 years or older')}</strong> {tr('ben en ga akkoord met de', 'and agree to the')} <a href="#" onClick={(e) => { e.preventDefault(); alert('Algemene Voorwaarden Placeholder'); }} className="text-[#FF4B72] font-bold underline">{tr('Algemene Voorwaarden', 'Terms and Conditions')}</a> {tr('en het', 'and the')} <a href="#" onClick={(e) => { e.preventDefault(); alert('Privacybeleid Placeholder'); }} className="text-[#FF4B72] font-bold underline">{tr('Privacybeleid', 'Privacy Policy')}</a>.
+                {tr('Ik bevestig dat ik', 'I confirm that I am')} <strong>{tr('18 jaar of ouder', '18 years or older')}</strong> {tr('ben en ga akkoord met de', 'and agree to the')} <a href={TERMS_URL} target="_blank" rel="noopener noreferrer" className="text-[#FF4B72] font-bold underline">{tr('Algemene Voorwaarden', 'Terms and Conditions')}</a> {tr('en het', 'and the')} <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className="text-[#FF4B72] font-bold underline">{tr('Privacybeleid', 'Privacy Policy')}</a>.
               </label>
             </div>
           </div>
