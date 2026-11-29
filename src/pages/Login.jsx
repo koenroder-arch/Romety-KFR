@@ -12,6 +12,12 @@ import LaunchScreen from '@/components/welove/LaunchScreen';
 import RometyLogo from '@/components/welove/RometyLogo';
 import { motion, AnimatePresence } from 'framer-motion';
 
+// Testaccount voor de beoordelaars van Google Play en Apple: zij kunnen geen e-mailcode
+// ontvangen. Alleen bij dit adres verschijnt een wachtwoordveld; iedereen anders logt in
+// met een code per e-mail. Het account en wachtwoord maak je aan in Supabase
+// (Authentication → Users → Add user, met "Auto Confirm User"). Het wachtwoord staat niet in de code.
+const REVIEW_EMAIL = 'review@romety.eu';
+
 export default function Login() {
   const { lang } = useLang();
   const { theme } = useTheme();
@@ -19,6 +25,7 @@ export default function Login() {
 
   const [email, setEmail] = useState('');
   const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [isRegister, setIsRegister] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
@@ -130,6 +137,7 @@ export default function Login() {
   };
 
   const sameEmail = (a, b) => (a || '').toLowerCase().trim() === (b || '').toLowerCase().trim();
+  const isReviewAccount = sameEmail(email, REVIEW_EMAIL);
 
   // Je was al ingelogd (bijvoorbeeld na een tijdelijk netwerkprobleem): direct door naar de app
   const goToAppAsLoggedIn = async (supaUser) => {
@@ -417,6 +425,32 @@ export default function Login() {
           return;
         }
         await supabase.auth.signOut({ scope: 'local' });
+      }
+
+      // Testaccount voor app-beoordelaars: inloggen met wachtwoord in plaats van een e-mailcode.
+      // Zelfde afhandeling als na een geldige code (profiel aanmaken, door naar de app).
+      if (sameEmail(emailLower, REVIEW_EMAIL)) {
+        if (!password) {
+          setMessage({ type: 'error', text: lang === 'nl' ? 'Vul het wachtwoord in.' : 'Please enter the password.' });
+          setLoading(false);
+          return;
+        }
+        sessionStorage.setItem('romety_pending_verification', JSON.stringify({
+          email: emailLower,
+          username: usernameTrim,
+          mode: 'login',
+          timestamp: Date.now()
+        }));
+        const { data, error } = await supabase.auth.signInWithPassword({ email: emailLower, password });
+        if (error) {
+          sessionStorage.removeItem('romety_pending_verification');
+          if (/invalid login credentials/i.test(error.message || '')) {
+            throw new Error(lang === 'nl' ? 'E-mailadres of wachtwoord klopt niet.' : 'Email address or password is incorrect.');
+          }
+          throw error;
+        }
+        if (data?.user) handleAuthSuccess(data.user, usernameTrim);
+        return;
       }
 
       // Check of er al een account is via een beveiligde databasefunctie
@@ -711,6 +745,30 @@ export default function Login() {
                     />
                   </div>
                 </div>
+
+                {/* Wachtwoord: alleen voor het testaccount van de app-beoordelaars */}
+                {isReviewAccount && (
+                  <div>
+                    <label className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${textSub}`}>
+                      {lang === 'nl' ? 'Wachtwoord' : 'Password'}
+                    </label>
+                    <div className="relative">
+                      <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <KeyRound className="h-5 w-5 text-pink-400" />
+                      </div>
+                      <input
+                        type="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        autoComplete="current-password"
+                        className={`block w-full pl-11 pr-4 py-3.5 border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent transition-all ${
+                          isDark ? 'bg-black/30 border-white/10 text-white placeholder-white/30' : 'bg-gray-50 border-gray-200 text-gray-900 placeholder-gray-400'
+                        }`}
+                        required
+                      />
+                    </div>
+                  </div>
+                )}
 
                 {/* Alert Message */}
                 {message.text && (
