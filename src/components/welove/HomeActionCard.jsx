@@ -6,7 +6,7 @@ const BRAND_FROM = '#FF4B72';
 const BRAND_TO = '#EA3FD3';
 
 /**
- * Knop/kaart op de Home-pagina in dezelfde stijl als de "Beste locaties vanavond"-kaartjes:
+ * Knop/kaart op de Home-pagina in dezelfde stijl als de "Beste locaties vandaag"-kaartjes:
  * egaal vlak, dunne rand met het Romety-verloop, zachte gloed in de hoek, icoon in een
  * vakje met het verloop, eventueel een getal, en een vaag groot icoon als watermerk.
  * Alle kaarten delen hetzelfde verloop; het icoon maakt het verschil.

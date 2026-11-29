@@ -175,7 +175,7 @@ export default function HomeInfoSheet({
   const plainCardBorder = isDark ? '1px solid rgba(255,255,255,0.06)' : 'none';
   const plainCardShadow = isDark ? 'none' : '0 4px 16px rgba(0,0,0,0.06)';
 
-  // Zelfde kaartstijl als "Beste locaties vanavond": egaal vlak, dunne verlooprand, zachte gloed
+  // Zelfde kaartstijl als "Beste locaties vandaag": egaal vlak, dunne verlooprand, zachte gloed
   const cardSurface = isDark ? '#15151F' : '#FFFFFF';
   const neutralBorder = isDark ? 'rgba(255,255,255,0.09)' : 'rgba(0,0,0,0.07)';
   const cardShell = (border, glow) => ({
@@ -300,7 +300,7 @@ export default function HomeInfoSheet({
                     <AlertCircle className="w-4.5 h-4.5 text-orange-400" />
                   </div>
                   <div className="min-w-0">
-                    <h3 className={`font-bold text-xs ${textMain}`}>📍 {trNow('Vind je match vanavond', 'Find your match tonight')}</h3>
+                    <h3 className={`font-bold text-xs ${textMain}`}>📍 {trNow('Vind je match vandaag', 'Find your match today')}</h3>
                     <p className="text-[11px] font-medium truncate mt-0.5" style={{ color: textSub }}>{trNow('Kies een bestemming om matches te ontdekken', 'Pick a destination to discover matches')}</p>
                   </div>
                 </div>

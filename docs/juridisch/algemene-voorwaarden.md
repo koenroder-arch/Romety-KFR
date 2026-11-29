@@ -4,7 +4,7 @@
 
 ## 1. Wie zijn wij
 
-Romety is een app waarmee je laat zien waar je uitgaat, ziet wie daar ook is en met elkaar kunt matchen en chatten.
+Romety is een app waarmee je laat zien naar welke locatie je gaat (bijvoorbeeld een club, café, evenement of een andere plek waar je iemand wilt ontmoeten), ziet wie daar ook is en met elkaar kunt matchen en chatten.
 
 - Naam: Romety
 - Vestiging: Utrecht, Nederland
@@ -36,12 +36,12 @@ In deze voorwaarden bedoelen we met "wij" of "Romety" de aanbieder van de app, e
 ## 5. Wat Romety je biedt
 
 1. Met Romety kun je onder andere:
-   - aangeven waar je (die avond) naartoe gaat of waar je bent;
+   - aangeven naar welke locatie je gaat of waar je bent;
    - zien welke andere gebruikers op dezelfde plek zijn of komen;
    - profielen bekijken, liken en matchen;
    - chatten met je matches;
    - hints (foto's of video's met tekst en stickers) sturen;
-   - aanbiedingen van deelnemende uitgaansgelegenheden bekijken.
+   - aanbiedingen van deelnemende locaties bekijken.
 2. Romety is op dit moment **gratis**. Voeren wij later betaalde functies in, dan laten we vooraf duidelijk weten wat ze kosten en onder welke voorwaarden ze gelden. Je betaalt dan alleen als je daar zelf voor kiest.
 3. Wij doen ons best om de app goed en veilig te laten werken, maar kunnen niet beloven dat de app altijd beschikbaar is of foutloos werkt. Wij mogen de app aanpassen, functies toevoegen of weghalen, en de app (tijdelijk) offline halen voor onderhoud.
 4. Wij garanderen niet dat je matches krijgt of dat een ontmoeting leidt tot een date of relatie.
@@ -49,7 +49,7 @@ In deze voorwaarden bedoelen we met "wij" of "Romety" de aanbieder van de app, e
 ## 6. Locatie
 
 1. Romety werkt met locaties. Als je daar toestemming voor geeft, gebruikt de app de locatie van je telefoon, bijvoorbeeld om plekken in de buurt te tonen.
-2. Andere gebruikers kunnen zien bij welke uitgaansgelegenheid je hebt aangegeven te zijn of naartoe te gaan. Wij tonen andere gebruikers niet je exacte locatie.
+2. Andere gebruikers kunnen zien bij welke locatie je hebt aangegeven te zijn of naartoe te gaan. Wij tonen andere gebruikers niet je exacte locatie.
 3. Je kunt locatietoestemming altijd uitzetten in de instellingen van je telefoon. Sommige functies werken dan niet of minder goed.
 
 ## 7. Gedragsregels
@@ -89,18 +89,18 @@ Romety moet voor iedereen een fijne en veilige plek zijn. Het is daarom **niet t
 2. Spreek af op een openbare plek, laat iemand weten waar je bent en stuur nooit geld naar iemand die je via de app hebt leren kennen.
 3. Jij bent zelf verantwoordelijk voor je contact met andere gebruikers, in de app en daarbuiten.
 
-## 11. Aanbiedingen van uitgaansgelegenheden
+## 11. Aanbiedingen van locaties
 
-1. In de app kunnen aanbiedingen of kortingen van uitgaansgelegenheden staan. Die aanbiedingen komen van de uitgaansgelegenheid zelf.
-2. De uitgaansgelegenheid is verantwoordelijk voor het nakomen van de aanbieding. Wij zijn geen partij bij wat jij met de uitgaansgelegenheid afspreekt.
-3. Drink met mate. Alcohol schenken gebeurt alleen aan mensen van 18 jaar en ouder.
+1. In de app kunnen aanbiedingen of kortingen van locaties staan. Die aanbiedingen komen van de locatie zelf.
+2. De locatie is verantwoordelijk voor het nakomen van de aanbieding. Wij zijn geen partij bij wat jij met de locatie afspreekt.
+3. Drink met mate als een aanbieding alcohol bevat. Alcohol schenken gebeurt alleen aan mensen van 18 jaar en ouder.
 
 ## 12. Aansprakelijkheid
 
 1. Wij zijn niet aansprakelijk voor:
    - wat andere gebruikers doen, zeggen of delen, in de app of daarbuiten;
    - schade doordat de app tijdelijk niet werkt, fouten bevat of gegevens verloren gaan;
-   - aanbiedingen van uitgaansgelegenheden.
+   - aanbiedingen van locaties.
 2. Zijn wij toch aansprakelijk, dan is dat beperkt tot directe schade.
 3. Deze beperkingen gelden niet als de schade komt door opzet of bewuste roekeloosheid van Romety, of voor zover de wet een beperking niet toestaat.
 

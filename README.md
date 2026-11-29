@@ -1,6 +1,6 @@
 # Romety
 
-Datingapp voor uitgaan: kies waar je vanavond heen gaat, zie wie daar ook is en match.
+Datingapp voor ontmoeten op locatie: kies waar je heen gaat (club, café, evenement of een andere plek), zie wie daar ook is en match.
 Gebouwd met React + Vite, als native Android/iOS-app verpakt met Capacitor, met Supabase
 als backend (database, inloggen, opslag en realtime).
 

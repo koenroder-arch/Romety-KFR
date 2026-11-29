@@ -24,7 +24,7 @@ export default function HotspotSection({ hotspots, isPremium, onHotspotClick, us
           <Flame className="w-4 h-4" />
         </div>
         <div>
-          <h2 className="font-black text-base leading-none" style={{ color: titleColor }}>{tr('Beste locaties vanavond', 'Best spots tonight')}</h2>
+          <h2 className="font-black text-base leading-none" style={{ color: titleColor }}>{tr('Beste locaties vandaag', 'Best spots today')}</h2>
           <p className="text-[11px] font-medium mt-0.5" style={{ color: subColor }}>{tr('Meest populaire hotspots in de stad', 'Most popular hotspots in town')}</p>
         </div>
       </div>

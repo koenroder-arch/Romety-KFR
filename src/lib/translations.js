@@ -75,13 +75,13 @@ export const T = {
 
     // FAQ
     faqs: [
-      { q: 'Wat zijn matches?', a: 'Matches zijn profielen die op basis van jouw interesses, eigenschappen en uitgaansvoorkeuren goed bij jou passen. Hoe hoger het matchpercentage, hoe groter de kans op een klik!' },
-      { q: 'Hoe werkt de Pinpoint pagina?', a: 'Pinpoint is de interactieve uitgaanskaart. Ontdek clubs en realtime hotspots, geef aan waar je heengaat of check in om direct te zien welke matches naar dezelfde plek gaan.' },
+      { q: 'Wat zijn matches?', a: 'Matches zijn profielen die op basis van jouw interesses, eigenschappen en voorkeuren goed bij jou passen. Hoe hoger het matchpercentage, hoe groter de kans op een klik!' },
+      { q: 'Hoe werkt de Pinpoint pagina?', a: 'Pinpoint is de interactieve kaart met ontmoetingsplekken. Ontdek clubs, cafés, evenementen en andere hotspots, geef aan waar je heengaat of check in om direct te zien welke matches naar dezelfde plek gaan.' },
       { q: 'Hoe werkt de chat en wat zijn de fases?', a: 'De chat verloopt in 4 fases:\n• Fase 1 (48u): Eerste kennismaking om te zien of er een klik is.\n• Fase 2 (48u): Foto-verificatie met een live camera-foto om de 48u chat te ontgrendelen.\n• Fase 3 (24u): De laatste 24 uur om te beslissen of jullie contact willen blijven houden.\n• Fase 4 (Contact uitwisselen): Chat verloopt niet meer en jullie kunnen elkaars gegevens delen!' },
       { q: 'Wat zijn ontvangen likes en hoe werkt het?', a: 'Onder Ontvangen likes zie je wie jou geliket heeft. Onthul de like en like terug om direct een match te vormen!' },
       { q: 'Wat betekenen Chats, Locaties en Likes?', a: '• Chats: Jouw actieve chats.\n• Locaties: Het aantal gebruikers dat momenteel op locatie is.\n• Likes: Het aantal likes dat jij hebt ontvangen.' },
       { q: 'Hoe werken de Supermatches?', a: 'Wanneer jullie elkaar als Supermatch markeren of naar dezelfde locatie gaan, ontgrendelen jullie direct een Supermatch.' },
-      { q: 'Wat zijn Hints?', a: 'Met hints stuur je op een speelse manier een leuk berichtje naar matches in dezelfde club of bar om het ijs te breken.' },
+      { q: 'Wat zijn Hints?', a: 'Met hints stuur je op een speelse manier een leuk berichtje naar matches op dezelfde plek om het ijs te breken.' },
     ],
 
     // Onboarding traits & interests
@@ -116,7 +116,7 @@ export const T = {
 
     // Pinpoint
     pinpointTitle: 'Vind jouw perfecte match! 🫣',
-    searchPlaceholder: 'Zoek een stad, straat of club...',
+    searchPlaceholder: 'Zoek een stad, straat of locatie...',
     recentSearches: 'Meest recente zoekopdrachten',
     locationSearching: 'Locaties zoeken...',
     club: 'Club',
@@ -125,11 +125,11 @@ export const T = {
     iAmGoing: '✓ Ik ga',
     seeMatches: (n) => `Zie matches (${n})`,
     busyness: (n) => `Drukte (${n})`,
-    relevantClubs: 'Meest relevante clubs',
-    noPlansYet: 'Nog geen plannen voor vandaag? Zoek een club en laat je matches weten dat je gaat!',
+    relevantClubs: 'Meest relevante locaties',
+    noPlansYet: 'Nog geen plannen voor vandaag? Zoek een locatie en laat je matches weten dat je gaat!',
     viewDetails: 'Bekijk details',
     enableLocation: 'Zet locatie aan voor 3 uur',
-    findMatch: 'Vind je match vanavond',
+    findMatch: 'Vind je match vandaag',
     locationSub: 'Zet je locatie aan of voer een bestemming in om matches te ontdekken',
     orSearch: 'of zoek een bestemming hierboven ↑',
     live: 'Live',
@@ -212,13 +212,13 @@ export const T = {
 
     // FAQ
     faqs: [
-      { q: 'What are matches?', a: 'Matches are profiles that align well with your interests, personality traits, and nightlife preferences. The higher the match percentage, the better the chemistry!' },
-      { q: 'How does Pinpoint work?', a: 'Pinpoint is the interactive nightlife map. Discover clubs, view real-time hotspots, set your destination for tonight, or check in live to see matches at the same place.' },
+      { q: 'What are matches?', a: 'Matches are profiles that align well with your interests, personality traits, and preferences. The higher the match percentage, the better the chemistry!' },
+      { q: 'How does Pinpoint work?', a: 'Pinpoint is the interactive map of places to meet. Discover clubs, cafés, events and other hotspots, set your destination for today, or check in live to see matches at the same place.' },
       { q: 'How does the chat work and what are the phases?', a: 'The chat progresses in 4 phases:\n• Phase 1 (24h): Initial chat to see if there is chemistry.\n• Phase 2 (48h): Photo verification with a live camera photo unlocks 48h chat.\n• Phase 3 (24h): The final 24 hours to decide on exchanging details.\n• Phase 4 (Exchange contact): Chat never expires and you can share contact info!' },
       { q: 'What are received likes and how do they work?', a: 'Under Received Likes you can see who liked your profile. Reveal likes and like them back to form an instant match!' },
       { q: 'What do Chats, Locations, and Likes mean?', a: '• Chats: Your active chats.\n• Locations: Total users currently on an active location.\n• Likes: Total likes you have received.' },
-      { q: 'How do Supermatches work?', a: 'When you both mark each other as Supermatches or head to the same nightlife venue, you unlock a Supermatch for direct contact.' },
-      { q: 'What are Hints?', a: 'Hints allow you to send playful, ice-breaker messages to matches in the same club or bar.' },
+      { q: 'How do Supermatches work?', a: 'When you both mark each other as Supermatches or head to the same place, you unlock a Supermatch for direct contact.' },
+      { q: 'What are Hints?', a: 'Hints allow you to send playful, ice-breaker messages to matches at the same place.' },
     ],
 
     // Onboarding traits & interests
@@ -253,7 +253,7 @@ export const T = {
 
     // Pinpoint
     pinpointTitle: 'Find your perfect match! 🫣',
-    searchPlaceholder: 'Search a city, street or club...',
+    searchPlaceholder: 'Search a city, street or place...',
     recentSearches: 'Recent searches',
     locationSearching: 'Searching locations...',
     club: 'Club',
@@ -262,11 +262,11 @@ export const T = {
     iAmGoing: '✓ Going',
     seeMatches: (n) => `See matches (${n})`,
     busyness: (n) => `Busy (${n})`,
-    relevantClubs: 'Most relevant clubs',
-    noPlansYet: 'No plans yet? Search a club and let your matches know you\'re going!',
+    relevantClubs: 'Most relevant places',
+    noPlansYet: 'No plans yet? Search a place and let your matches know you\'re going!',
     viewDetails: 'View details',
     enableLocation: 'Enable location for 3 hours',
-    findMatch: 'Find your match tonight',
+    findMatch: 'Find your match today',
     locationSub: 'Enable your location or enter a destination to discover matches',
     orSearch: 'or search a destination above ↑',
     live: 'Live',

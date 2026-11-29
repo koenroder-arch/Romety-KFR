@@ -46,7 +46,7 @@ export default function Login() {
   const t = {
     nl: {
       title: 'Welkom bij Romety',
-      subtitle: 'Vind je perfecte match vanavond',
+      subtitle: 'Ontmoet iemand op de plek waar jij bent',
       email: 'E-mailadres',
       username: 'Gebruikersnaam / Naam',
       loginBtn: 'Log in',
@@ -67,7 +67,7 @@ export default function Login() {
     },
     en: {
       title: 'Welcome to Romety',
-      subtitle: 'Find your perfect match tonight',
+      subtitle: 'Meet someone where you are',
       email: 'Email address',
       username: 'Username / Name',
       loginBtn: 'Log in',
@@ -89,7 +89,7 @@ export default function Login() {
   }[lang] || {
     nl: {
       title: 'Welkom bij Romety',
-      subtitle: 'Vind je perfecte match vanavond',
+      subtitle: 'Ontmoet iemand op de plek waar jij bent',
       email: 'E-mailadres',
       username: 'Gebruikersnaam / Naam',
       loginBtn: 'Log in',

@@ -29,8 +29,8 @@ Romety is alleen bedoeld voor mensen van 18 jaar en ouder. Bij registratie vul j
 - eigenschappen, interesses en een korte bio;
 - profielfoto's of een avatar.
 
-**Waar je uitgaat en je locatie**
-- de uitgaansgelegenheid waar je incheckt of waar je aangeeft naartoe te gaan;
+**Waar je naartoe gaat en je locatie**
+- de locatie waar je incheckt of waar je aangeeft naartoe te gaan;
 - de locatie van je telefoon, alleen als je daar toestemming voor geeft (zie artikel 6);
 - plaatsen waarop je zoekt op de kaart.
 
@@ -61,7 +61,7 @@ Romety is alleen bedoeld voor mensen van 18 jaar en ouder. Bij registratie vul j
 |---|---|
 | Je account aanmaken en laten inloggen | Uitvoering van de overeenkomst (art. 6 lid 1 sub b) |
 | Profielen tonen, matchen en chatten | Uitvoering van de overeenkomst (art. 6 lid 1 sub b) |
-| Tonen wie bij dezelfde uitgaansgelegenheid is | Uitvoering van de overeenkomst (art. 6 lid 1 sub b) |
+| Tonen wie bij dezelfde locatie is | Uitvoering van de overeenkomst (art. 6 lid 1 sub b) |
 | Je locatie gebruiken om plekken in de buurt te tonen | Toestemming (art. 6 lid 1 sub a) |
 | Gegevens waaruit je seksuele voorkeur blijkt | Uitdrukkelijke toestemming (art. 9 lid 2 sub a) |
 | Meldingen behandelen, misbruik en nepaccounts tegengaan, de app beveiligen | Gerechtvaardigd belang (art. 6 lid 1 sub f) |
@@ -74,20 +74,20 @@ We sturen je geen reclame. We verkopen je gegevens niet en delen ze niet met adv
 
 ## 6. Locatie
 
-- Als je toestemming geeft, gebruikt de app de locatie van je telefoon, bijvoorbeeld om uitgaansgelegenheden in de buurt te tonen. Dat gebeurt alleen terwijl je de app gebruikt.
-- Andere gebruikers zien alleen bij welke uitgaansgelegenheid je hebt ingecheckt of naartoe gaat. Je exacte locatie tonen we niet aan andere gebruikers.
+- Als je toestemming geeft, gebruikt de app de locatie van je telefoon, bijvoorbeeld om locaties in de buurt te tonen. Dat gebeurt alleen terwijl je de app gebruikt.
+- Andere gebruikers zien alleen bij welke locatie je hebt ingecheckt of naartoe gaat. Je exacte locatie tonen we niet aan andere gebruikers.
 - Om plaatsnamen bij een locatie te vinden en de kaart te tonen, gebruikt de app de diensten van OpenStreetMap (zie artikel 9).
 
 ## 7. Matchen
 
-Romety laat je profielen zien op basis van je voorkeuren (zoals leeftijd, lengte en waar je naar op zoek bent) en op basis van de uitgaansgelegenheid waar jij en anderen zijn. Daar zijn geen beslissingen aan verbonden met rechtsgevolgen of een vergelijkbaar groot effect voor jou. Heb je vragen of bezwaar? Mail naar support@romety.com.
+Romety laat je profielen zien op basis van je voorkeuren (zoals leeftijd, lengte en waar je naar op zoek bent) en op basis van de locatie waar jij en anderen zijn. Daar zijn geen beslissingen aan verbonden met rechtsgevolgen of een vergelijkbaar groot effect voor jou. Heb je vragen of bezwaar? Mail naar support@romety.com.
 
 ## 8. Hoe lang we gegevens bewaren
 
 | Gegevens | Bewaartermijn |
 |---|---|
 | Account, profiel, foto's, likes, matches, chats, hints en verhalen | Zolang je account bestaat. Verwijder je je account, dan wissen we deze gegevens direct. |
-| Inchecken bij een uitgaansgelegenheid | Tot de check-in verloopt, en uiterlijk tot je je account verwijdert. |
+| Inchecken bij een locatie | Tot de check-in verloopt, en uiterlijk tot je je account verwijdert. |
 | Reden van vertrek en eigen meldingen | Na het verwijderen van je account bewaren we deze zonder je naam en e-mailadres, zodat ze niet meer naar jou te herleiden zijn. |
 | Meldingen over een gebruiker | Zolang nodig om de melding af te handelen en herhaling te voorkomen. |
 | E-mailadressen van geweerde gebruikers | Zolang nodig om te voorkomen dat iemand opnieuw een account aanmaakt. |
@@ -96,7 +96,7 @@ Romety laat je profielen zien op basis van je voorkeuren (zoals leeftijd, lengte
 
 ## 9. Wie je gegevens ontvangen
 
-- **Andere gebruikers** zien je profiel, de uitgaansgelegenheid waar je bent en wat je met hen deelt.
+- **Andere gebruikers** zien je profiel, bij welke locatie je bent ingecheckt (niet je exacte locatie) en wat je met hen deelt.
 - **Supabase** host de database, het inloggen en de opslag van foto's en video's. Supabase is onze verwerker. De servers staan in [REGIO, bijvoorbeeld de EU].
 - **OpenStreetMap (Nominatim)** ontvangt de zoektermen voor plaatsen op de kaart. Als je "Huidige locatie" gebruikt, ontvangt OpenStreetMap ook de coördinaten van je telefoon. De kaarttegels worden geladen van de servers van OpenStreetMap, die daarbij je IP-adres zien.
 - **Google Play** levert de app. Google verwerkt gegevens volgens zijn eigen privacybeleid.

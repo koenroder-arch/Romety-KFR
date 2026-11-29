@@ -34,12 +34,12 @@ import { fetchActiveCheckIns, fetchActiveDestinations, fetchProfilesForCountry }
 // Engelse versie van de veelgestelde vragen op de Account-pagina
 const FAQS_EN = [
   { q: "What are matches?", a: "Matches are profiles that fit you well based on your interests, personality traits and preferences. The higher the match percentage, the bigger the chance of a great connection!" },
-  { q: "How does the Pinpoint page work?", a: "Pinpoint is Romety's interactive nightlife map. Here you discover clubs, bars and real-time hotspots. You can say which location you are going to tonight or check in live when you are there. That way you instantly see which potential matches are going to the same place, so you can meet in real life!" },
+  { q: "How does the Pinpoint page work?", a: "Pinpoint is Romety's interactive map of places to meet. Here you discover clubs, bars, cafés, events and other real-time hotspots. You can say which location you are going to today or check in live when you are there. That way you instantly see which potential matches are going to the same place, so you can meet in real life!" },
   { q: "How does the chat work and what are the phases?", a: "The chat goes through 4 phases to build a genuine and active connection:\n• Phase 1 (48 hours): First introduction to see if there is a spark. At the end you can both extend.\n• Phase 2 (48 hours): Photo verification — you both send a live camera photo to unlock the extended 48h chat.\n• Phase 3 (24 hours): The final 24 hours to decide whether you want each other's details.\n• Phase 4 (Exchange contact): The chat no longer expires and you can share contact details or socials!" },
   { q: "What are received likes and how do they work?", a: "Under 'Received likes' you see who liked your profile. You can view these likes, reveal them and like back. As soon as you like someone back, you have an instant match and can get in touch right away!" },
   { q: "What do Chats, Locations and Likes mean?", a: "• Chats: Your active chats.\n• Locations: The number of users currently at a location.\n• Likes: The number of likes you have received." },
-  { q: "How do Supermatches work?", a: "When you and someone else mark each other as a Supermatch or go to the same nightlife venue, you instantly unlock a Supermatch to get in touch faster and more easily!" },
-  { q: "What are Hints?", a: "With hints you can send a fun, low-key message to matches in the same club or bar to break the ice." },
+  { q: "How do Supermatches work?", a: "When you and someone else mark each other as a Supermatch or go to the same place, you instantly unlock a Supermatch to get in touch faster and more easily!" },
+  { q: "What are Hints?", a: "With hints you can send a fun, low-key message to matches at the same place to break the ice." },
 ];
 
 const TRAITS_LIST = [
@@ -898,7 +898,7 @@ export default function Account() {
     },
     {
       q: "Hoe werkt de Pinpoint pagina?",
-      a: "Pinpoint is de interactieve uitgaanskaart van Romety. Hier ontdek je clubs, bars en realtime hotspots. Je kunt aangeven naar welke locatie je vanavond gaat of live inchecken wanneer je er bent. Zo zie je direct welke potentiële matches naar dezelfde plek gaan, zodat je elkaar ter plekke in het echt kunt ontmoeten!"
+      a: "Pinpoint is de interactieve kaart met ontmoetingsplekken van Romety. Hier ontdek je clubs, bars, cafés, evenementen en andere realtime hotspots. Je kunt aangeven naar welke locatie je vandaag gaat of live inchecken wanneer je er bent. Zo zie je direct welke potentiële matches naar dezelfde plek gaan, zodat je elkaar ter plekke in het echt kunt ontmoeten!"
     },
     {
       q: "Hoe werkt de chat en wat zijn de fases?",
@@ -914,11 +914,11 @@ export default function Account() {
     },
     {
       q: "Hoe werken de Supermatches?",
-      a: "Wanneer jij en iemand anders elkaar als Supermatch markeren of naar dezelfde uitgaanslocatie gaan, ontgrendelen jullie direct een Supermatch om sneller en makkelijker contact te leggen!"
+      a: "Wanneer jij en iemand anders elkaar als Supermatch markeren of naar dezelfde locatie gaan, ontgrendelen jullie direct een Supermatch om sneller en makkelijker contact te leggen!"
     },
     {
       q: "Wat zijn Hints?",
-      a: "Met hints kun je op een laagdrempelige en speelse manier een leuk berichtje sturen naar matches in dezelfde club of bar om het ijs te breken."
+      a: "Met hints kun je op een laagdrempelige en speelse manier een leuk berichtje sturen naar matches op dezelfde plek om het ijs te breken."
     }
   ];
 

@@ -121,7 +121,7 @@ export default function VenueBottomSheet({
 
   if (!venue) return null;
 
-  // Zelfde kaartstijl als "Beste locaties vanavond"
+  // Zelfde kaartstijl als "Beste locaties vandaag"
   const CARD_TONES = {
     green: { border: ['rgba(74,222,128,0.8)', 'rgba(34,197,94,0.3)'], tint: isDark ? ['rgba(74,222,128,0.16)', 'rgba(34,197,94,0.05)'] : ['rgba(74,222,128,0.12)', 'rgba(34,197,94,0.03)'] },
     red: { border: ['rgba(248,113,113,0.75)', 'rgba(239,68,68,0.3)'], tint: isDark ? ['rgba(248,113,113,0.14)', 'rgba(239,68,68,0.04)'] : ['rgba(248,113,113,0.1)', 'rgba(239,68,68,0.03)'] },
@@ -218,7 +218,7 @@ export default function VenueBottomSheet({
 
           {/* ── Content without internal scrolling ── */}
           <div className="flex-1 overflow-hidden px-5 pb-6 space-y-4">
-            {/* Kaartstijl zoals "Beste locaties vanavond": dunne verlooprand + zachte kleurtint over het vlak */}
+            {/* Kaartstijl zoals "Beste locaties vandaag": dunne verlooprand + zachte kleurtint over het vlak */}
 
             {/* CTA */}
             {isCheckedIn ? (
@@ -252,7 +252,7 @@ export default function VenueBottomSheet({
                   style={{ background: cardSurface('green') }}
                 >
                   <CheckCircle2 className="w-5 h-5 text-green-400" />
-                  <span className="text-sm font-bold text-green-400">{trNow('Je gaat hiernaartoe vanavond!', 'You are going here tonight!')}</span>
+                  <span className="text-sm font-bold text-green-400">{trNow('Je gaat hier vandaag naartoe!', 'You are going here today!')}</span>
                 </div>
                 </div>
                 {onCancelGoing && (
@@ -315,7 +315,7 @@ export default function VenueBottomSheet({
               {goingCount > 0 && (
                  <div className="mt-3 flex items-center gap-2">
                    <Users className="w-3.5 h-3.5" style={{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.35)' }} />
-                   <p className="text-xs" style={{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.45)' }}>{goingCount} {goingCount === 1 ? trNow('persoon gaat', 'person is going') : trNow('personen gaan', 'people are going')} {trNow('vanavond in totaal', 'tonight in total')}</p>
+                   <p className="text-xs" style={{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.45)' }}>{goingCount} {goingCount === 1 ? trNow('persoon gaat', 'person is going') : trNow('personen gaan', 'people are going')} {trNow('vandaag in totaal', 'today in total')}</p>
                  </div>
                )}
 

@@ -228,7 +228,7 @@ export default function MatchesSwiper({ profiles, initialLikedIds = [], likedMeE
             style={{ background: GRAD, boxShadow: '0 10px 24px rgba(255,75,114,0.4)' }}
           >
             <MapPin className="w-[18px] h-[18px]" />
-            {trNow('Bekijk andere clubs', 'View other clubs')}
+            {trNow('Bekijk andere locaties', 'View other places')}
           </button>
         </div>
       </div>

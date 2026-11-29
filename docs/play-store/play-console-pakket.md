@@ -23,26 +23,26 @@ Afbeeldingen staan in [afbeeldingen/](afbeeldingen/).
 
 **App-naam** (max. 30 tekens)
 ```
-Romety: daten tijdens uitgaan
+Romety: ontmoet op locatie
 ```
 
 **Korte beschrijving** (max. 80 tekens)
 ```
-Zie wie er vanavond in jouw club of bar is, match en ontmoet elkaar echt.
+Zie wie er op dezelfde plek is als jij, match en ontmoet elkaar echt.
 ```
 
 **Volledige beschrijving** (max. 4000 tekens)
 ```
-Romety is de datingapp voor als je uitgaat. Geen eindeloos swipen vanaf de bank, maar zien wie er vanavond op dezelfde plek is als jij – en elkaar daar echt ontmoeten.
+Romety is de datingapp voor echte ontmoetingen. Geen eindeloos swipen vanaf de bank, maar zien wie er op dezelfde plek is als jij – en elkaar daar ontmoeten. Of je nu uitgaat, op een terras zit, naar een festival gaat of gewoon ergens bent waar je zin hebt om iemand te leren kennen.
 
 HOE HET WERKT
-• Kies waar je vanavond heen gaat, of check in bij een club of bar.
+• Kies waar je heen gaat, of check in op de plek waar je bent.
 • Zie hoeveel mensen er al zijn en welke matches naar dezelfde plek gaan.
 • Like profielen die bij je passen. Like je elkaar allebei? Dan is het een match.
 • Chat met je matches en spreek af om elkaar daar te zien.
 
-PINPOINT: DE UITGAANSKAART
-Ontdek clubs, bars en hotspots bij jou in de buurt op een interactieve kaart. Zie waar het vanavond druk is en waar jouw matches naartoe gaan.
+PINPOINT: DE KAART MET ONTMOETINGSPLEKKEN
+Ontdek clubs, bars, cafés, evenementen en andere hotspots bij jou in de buurt op een interactieve kaart. Zie waar het druk is en waar jouw matches naartoe gaan.
 
 MATCHEN OP WAT JE ZOEKT
 Je profiel draait om wie je bent: je interesses, eigenschappen en waar je naar op zoek bent. Romety laat je profielen zien die daarbij passen, met een matchpercentage.
@@ -51,14 +51,14 @@ CHATTEN IN FASES
 Een chat met een match verloopt in fases. Eerst kennismaken, daarna een live foto om te laten zien dat je echt bent, en tot slot beslissen jullie samen of jullie contact willen houden. Zo blijven gesprekken echt en kom je sneller tot een ontmoeting.
 
 HINTS
-Zit je match in dezelfde club? Stuur een hint: een foto of korte video met tekst en stickers om op een speelse manier het ijs te breken.
+Is je match op dezelfde plek? Stuur een hint: een foto of korte video met tekst en stickers om op een speelse manier het ijs te breken.
 
 AANBIEDINGEN
-Bekijk aanbiedingen van deelnemende clubs en bars.
+Bekijk aanbiedingen van deelnemende locaties.
 
 VEILIG EN RESPECTVOL
 • Alleen voor 18 jaar en ouder.
-• Andere gebruikers zien alleen bij welke uitgaansplek je bent, nooit je exacte locatie.
+• Andere gebruikers zien alleen bij welke locatie je bent, nooit je exacte locatie.
 • Blokkeer en meld gebruikers die zich niet aan de regels houden. Meldingen worden door ons bekeken.
 • Je kunt je account en al je gegevens op elk moment zelf verwijderen in de app.
 
@@ -73,26 +73,26 @@ Algemene voorwaarden: https://romety.eu/voorwaarden
 
 **App name**
 ```
-Romety: dating while going out
+Romety: meet where you are
 ```
 
 **Short description**
 ```
-See who's at your club or bar tonight, match and actually meet in real life.
+See who's at the same place as you, match and actually meet in real life.
 ```
 
 **Full description**
 ```
-Romety is the dating app for nights out. No endless swiping from the couch – see who's at the same place as you tonight, and actually meet there.
+Romety is the dating app for real-life meetings. No endless swiping from the couch – see who's at the same place as you, and meet there. Whether you're going out, sitting on a terrace, heading to a festival or just somewhere you'd like to meet someone new.
 
 HOW IT WORKS
-• Choose where you're heading tonight, or check in at a club or bar.
+• Choose where you're heading, or check in at the place you're at.
 • See how many people are there and which matches are going to the same place.
 • Like profiles that suit you. Like each other? It's a match.
 • Chat with your matches and arrange to see each other there.
 
-PINPOINT: THE NIGHTLIFE MAP
-Discover clubs, bars and hotspots near you on an interactive map. See where it's busy tonight and where your matches are going.
+PINPOINT: THE MAP OF PLACES TO MEET
+Discover clubs, bars, cafés, events and other hotspots near you on an interactive map. See where it's busy and where your matches are going.
 
 MATCHING ON WHAT YOU'RE LOOKING FOR
 Your profile is about who you are: your interests, traits and what you're looking for. Romety shows you profiles that fit, with a match percentage.
@@ -101,14 +101,14 @@ CHAT IN PHASES
 A chat with a match goes through phases. First get to know each other, then share a live photo to show you're real, and finally decide together whether to stay in touch. This keeps conversations genuine and gets you to a real meeting faster.
 
 HINTS
-Is your match at the same club? Send a hint: a photo or short video with text and stickers to break the ice in a playful way.
+Is your match at the same place? Send a hint: a photo or short video with text and stickers to break the ice in a playful way.
 
 DEALS
-Check out offers from participating clubs and bars.
+Check out offers from participating venues.
 
 SAFE AND RESPECTFUL
 • Only for people aged 18 and over.
-• Other users only see which venue you're at, never your exact location.
+• Other users only see which place you're at, never your exact location.
 • Block and report users who break the rules. We review every report.
 • You can delete your account and all your data yourself in the app at any time.
 
@@ -180,10 +180,10 @@ Romety normally uses a one-time code sent by email. For review, use the test acc
 | Geweld, angst, bloed | Nee |
 | Seksualiteit / naakt | Nee (de app zelf toont dit niet; naakt is verboden in de voorwaarden) |
 | Grof taalgebruik | Nee |
-| Drugs, alcohol, tabak | **Ja – verwijzingen naar alcohol** (aanbiedingen van clubs en bars, bv. cocktails) |
+| Drugs, alcohol, tabak | **Ja – verwijzingen naar alcohol** (aanbiedingen van locaties, bv. cocktails) |
 | Gokken / simulatie van gokken | Nee |
 | Kunnen gebruikers met elkaar communiceren of inhoud delen? | **Ja** |
-| Deelt de app de locatie van de gebruiker met anderen? | **Ja** (andere gebruikers zien bij welke uitgaansplek je bent) |
+| Deelt de app de locatie van de gebruiker met anderen? | **Ja** (andere gebruikers zien bij welke locatie je bent) |
 | Kunnen gebruikers digitale producten kopen? | Nee |
 | Onbeperkte toegang tot internet (browser)? | Nee |
 | Is de app een webbrowser of zoekmachine? | Nee |
@@ -262,10 +262,10 @@ Doel bij **App-interacties en meldingen**: ook **Fraudepreventie, beveiliging en
 
 ```
 <nl-NL>
-Eerste testversie van Romety. Kies waar je vanavond heen gaat, zie wie er ook is, match en chat. Feedback is welkom via support@romety.com.
+Eerste testversie van Romety. Kies waar je heen gaat, zie wie er ook is, match en chat. Feedback is welkom via support@romety.com.
 </nl-NL>
 <en-US>
-First test version of Romety. Choose where you're going tonight, see who else is there, match and chat. Feedback is welcome at support@romety.com.
+First test version of Romety. Choose where you're going, see who else is there, match and chat. Feedback is welcome at support@romety.com.
 </en-US>
 ```
 
