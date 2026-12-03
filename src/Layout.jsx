@@ -2,6 +2,7 @@ import React from 'react';
 import { MapPin, Heart, User, Home } from 'lucide-react';
 import { Toaster } from '@/components/ui/sonner';
 import BottomNav from '@/components/welove/BottomNav';
+import AppIntro from '@/components/welove/AppIntro';
 import { countVenueMatches } from '@/lib/venueMatches';
 import { useNotifications } from '@/components/welove/useNotifications';
 import { useLang } from '@/lib/LanguageContext';
@@ -308,6 +309,8 @@ export default function Layout({ children, currentPageName }) {
         />
       )}
       <Toaster position="top-center" />
+      {/* Korte rondleiding: één keer na de onboarding, later opnieuw via Account */}
+      <AppIntro autoShow={!['Onboarding', 'Hints', 'Language', 'Login'].includes(currentPageName)} currentPageName={currentPageName} />
     </div>);
 
 }

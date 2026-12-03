@@ -11,6 +11,7 @@ import { getNotificationsEnabled, saveNotificationsEnabled } from '@/components/
 import { useLockBodyScroll } from '@/lib/useLockBodyScroll';
 import { headerGlassStyle, pageTopColor } from '@/lib/pageHeader';
 import PageHeaderTitle from '@/components/welove/PageHeaderTitle';
+import { openAppIntro } from '@/components/welove/AppIntro';
 import ModerationSheet from '@/components/welove/ModerationSheet';
 import RometyLogo from '@/components/welove/RometyLogo';
 import { createPageUrl } from '@/utils';
@@ -1429,6 +1430,24 @@ export default function Account() {
         <p className="text-[10.5px] font-black uppercase tracking-[0.14em] px-2 -mb-2" style={sectionLabelStyle}>
           {trNow('Hulp', 'Help')}
         </p>
+        {/* Rondleiding opnieuw bekijken */}
+        <button
+          type="button"
+          onClick={() => openAppIntro()}
+          className="w-full rounded-[22px] p-4 flex items-center justify-between text-left active:scale-[0.98] transition-transform"
+          style={{ background: cardBg, border: cardBorder, boxShadow: cardShadow }}
+        >
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-pink-500/20 text-pink-500">
+              <HelpCircle className="w-5 h-5" strokeWidth={2.6} />
+            </div>
+            <div>
+              <p className={`text-sm font-bold ${textMain}`}>{trNow('Hoe werkt Romety?', 'How does Romety work?')}</p>
+              <p className="text-[11px] font-medium" style={{ color: textSub }}>{trNow('Bekijk de korte rondleiding opnieuw', 'Watch the short tour again')}</p>
+            </div>
+          </div>
+          <ChevronRight className="w-4 h-4" style={{ color: textSub }} />
+        </button>
         <div className="rounded-[22px] overflow-hidden" style={{ background: cardBg, border: cardBorder, boxShadow: cardShadow }}>
           <div className="px-4 py-3 flex items-center gap-2" style={{ borderBottom: divider }}>
             <HelpCircle className="w-4 h-4 text-pink-500" />

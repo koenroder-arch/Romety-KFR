@@ -10,6 +10,7 @@ import { InstagramSpinner } from '@/components/welove/PullToRefreshSpinner';
 import { useLockBodyScroll } from '@/lib/useLockBodyScroll';
 import { headerGlassStyle, pageTopColor } from '@/lib/pageHeader';
 import PageHeaderTitle from '@/components/welove/PageHeaderTitle';
+import FirstTimeTip from '@/components/welove/FirstTimeTip';
 import { useLang } from '@/lib/LanguageContext';
 import { useTheme } from '@/lib/ThemeContext';
 import { T } from '@/lib/translations';
@@ -1321,11 +1322,11 @@ export default function Home() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setShowDiscountsModal(false)}
-                    className="w-10 h-10 -ml-1 rounded-full flex items-center justify-center text-white active:scale-90 transition-transform"
+                    className="w-10 h-10 rounded-full flex items-center justify-center text-white active:scale-90 transition-transform"
                     style={{ background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)' }}
                     title={trNow('Terug', 'Back')}
                   >
-                    <ChevronLeft className="w-6 h-6" style={{ color: textMain }} />
+                    <ChevronLeft className="w-5 h-5" style={{ color: textMain }} />
                   </button>
                   <div>
                     <h2 className={`text-lg font-black ${textMain}`}>
@@ -1367,6 +1368,13 @@ export default function Home() {
           </>
         )}
       </AnimatePresence>
+
+      {/* Eerste keer op Home: wat je hier vindt */}
+      <FirstTimeTip
+        id="home"
+        isDark={isDark}
+        text={trNow('Hier vind je alles op één plek: wie jou leuk vindt, je supermatches, hints, chats en stories.', 'Everything in one place: who likes you, your supermatches, hints, chats and stories.')}
+      />
 
       {/* SendHintSheet for revealed profile */}
       {hintingProfile && (

@@ -6,7 +6,8 @@ import { useLang } from '@/lib/LanguageContext';
 import { T } from '@/lib/translations';
 import { isMatch, calculateCompatibility, getArray, normalizeTrait, normalizeInterest, genderMatch } from '@/lib/matchUtils';
 import { calculateDistanceKm, sortVenuesByDistance } from '@/lib/geoUtils';
-import MapView from '@/components/welove/MapView';
+import MapView, { getMapCountry, setMapCountry } from '@/components/welove/MapView';
+import FirstTimeTip from '@/components/welove/FirstTimeTip';
 import VenueBottomSheet from '@/components/welove/VenueBottomSheet';
 import HomeInfoSheet from '@/components/welove/HomeInfoSheet';
 import LocationFilterModal from '@/components/welove/LocationFilterModal';
@@ -340,12 +341,16 @@ export default function Pinpoint() {
         }));
       setClubs(venues);
 
-      // Fly map to user's country on first load
-      setTimeout(() => {
-        if (mapRef.current && userCountry) {
-          mapRef.current.flyTo(userCountry.center[0], userCountry.center[1], userCountry.zoom);
-        }
-      }, 500);
+      // Alleen naar je land vliegen als het land is veranderd (bijv. net aangepast op Account).
+      // Daarna opent de kaart meteen op dat land (zie MapView) en vliegt hij niet meer.
+      if (userCountry && getMapCountry() !== userCountry.name) {
+        setMapCountry(userCountry.name);
+        setTimeout(() => {
+          if (mapRef.current) {
+            mapRef.current.flyTo(userCountry.center[0], userCountry.center[1], userCountry.zoom);
+          }
+        }, 500);
+      }
 
       const active = checkIns.find((c) => !c.expires_at || c.expires_at > now);
       if (active) {
@@ -1346,6 +1351,13 @@ export default function Pinpoint() {
           />
         )
       )}
+
+      {/* Eerste keer op Pinpoint: korte uitleg */}
+      <FirstTimeTip
+        id="pinpoint"
+        isDark={isDark}
+        text={tr('Tik op een plek op de kaart (club, bar, strand, stad...) of zoek er een, en kies "Ik ga hierheen". Dan zie je bij Matches wie er ook gaat.', 'Tap a place on the map (club, bar, beach, city...) or search one, and choose "I\'m going here". Then Matches shows who else is going.')}
+      />
 
       {/* ── Layer 5: Location Filter Modal ── */}
       <LocationFilterModal

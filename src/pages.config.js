@@ -72,7 +72,7 @@ export const PAGES = {
 }
 
 export const pagesConfig = {
-    mainPage: "Home",
+    mainPage: "Pinpoint", // bij het openen direct de kaart: kiezen waar je heen gaat is de eerste stap
     Pages: PAGES,
     Layout: __Layout,
 };

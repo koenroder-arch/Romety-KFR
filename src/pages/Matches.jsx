@@ -16,6 +16,7 @@ import { fetchActiveCheckIns, fetchActiveDestinations, fetchProfilesForCountry }
 import NotificationBell from '@/components/welove/NotificationBell';
 import { headerGlassStyle } from '@/lib/pageHeader';
 import PageHeaderTitle from '@/components/welove/PageHeaderTitle';
+import FirstTimeTip from '@/components/welove/FirstTimeTip';
 import SendHintSheet from '@/components/welove/SendHintSheet';
 
 
@@ -246,6 +247,15 @@ export default function Matches() {
           />
         </div>
       )}
+
+      {/* Eerste keer met matches: hoe je door profielen gaat */}
+      <FirstTimeTip
+        id="matches"
+        position="bottom"
+        isDark={isDark}
+        enabled={!!myLocation && matches.length > 0}
+        text={tr('Veeg omhoog voor het volgende profiel en opzij voor meer foto\'s. Dubbeltik of tik op Like om iemand te liken.', 'Swipe up for the next profile and sideways for more photos. Double-tap or tap Like to like someone.')}
+      />
 
       {hintingProfile && (
         <SendHintSheet
