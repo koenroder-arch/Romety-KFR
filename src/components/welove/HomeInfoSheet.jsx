@@ -221,30 +221,45 @@ export default function HomeInfoSheet({
           touchAction: 'none',
         }}
       >
+        {/* Verlengstuk onder de sheet in dezelfde kleur: veeg je de sheet ver omhoog, dan zie
+            je onderaan nooit meer de kaart erdoorheen (zoals bij Google Maps) */}
         <div
-          className="rounded-t-[32px] flex flex-col overflow-hidden"
+          aria-hidden
+          className="absolute left-0 right-0 pointer-events-none"
+          style={{ top: '100%', height: '100vh', background: isDark ? '#111118' : '#FFFFFF', marginTop: -1 }}
+        />
+        <div
+          className="flex flex-col overflow-hidden"
           style={{
-            background: isDark ? '#08090E' : 'rgba(255,255,255,1)',
-            backdropFilter: 'blur(40px)',
-            WebkitBackdropFilter: 'blur(40px)',
-            border: isDark ? '1.5px solid rgba(255,255,255,0.12)' : '1.5px solid rgba(0,0,0,0.08)',
-            borderRadius: '28px 28px 0 0',
-            boxShadow: 'none',
+            // Iets lichter dan de pagina zodat de sheet boven de kaart "ligt", zonder harde rand
+            background: isDark ? '#111118' : '#FFFFFF',
+            borderRadius: '24px 24px 0 0',
+            boxShadow: isDark
+              ? '0 -8px 32px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.08)'
+              : '0 -8px 28px rgba(17,24,39,0.14), inset 0 1px 0 rgba(255,255,255,1)',
             height: sheetHeight,
           }}
         >
-          {/* Drag handle & Header */}
+          {/* Greep en kop (links uitgelijnd, zoals een professionele kaart-app) */}
           <div
-            className="flex flex-col items-center pt-3 pb-2.5 cursor-grab active:cursor-grabbing select-none flex-shrink-0"
+            className="flex flex-col pt-2.5 pb-3 px-5 cursor-grab active:cursor-grabbing select-none flex-shrink-0"
             onPointerDown={(e) => dragControls.start(e)}
             onClick={handleHeaderClick}
           >
-            <div className="w-10 h-1 rounded-full mb-2.5" style={{ background: isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.2)' }} />
-            <h3 className={`font-black text-base sm:text-lg tracking-tight ${textMain}`}>Verken Hotspots & Matches</h3>
+            <div className="self-center w-9 h-[5px] rounded-full mb-3" style={{ background: isDark ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.16)' }} />
+            <h3 className={`font-extrabold text-[19px] leading-tight tracking-tight ${textMain}`}>Verken Hotspots & Matches</h3>
           </div>
+          {/* Dunne scheidingslijn onder de kop */}
+          <div className="h-px mx-5 mb-4 flex-shrink-0" style={{ background: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.06)' }} />
 
-          {/* Full content without internal scrolling */}
-          <div className="flex-1 overflow-hidden px-5 space-y-4">
+          {/* Full content without internal scrolling.
+              Ook hier kun je de sheet omhoog/omlaag vegen, behalve over de rij met locatiekaartjes
+              ("Beste locaties vanavond"): die rij houdt het vegen zelf tegen, zodat je daar
+              alleen naar links/rechts door de kaartjes kunt vegen. */}
+          <div
+            className="flex-1 overflow-hidden px-5 space-y-4"
+            onPointerDown={(e) => dragControls.start(e)}
+          >
             {/* Active Checkin CTA or Destination Banner */}
             {myCheckIn ? (
               <div className="rounded-[20px] p-[1.5px]" style={greenShell.outer}>

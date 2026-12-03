@@ -2,6 +2,16 @@ import React, { useEffect, useMemo, useRef, forwardRef, useImperativeHandle } fr
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { getCountryByName } from '@/lib/countries';
+
+// Onthoudt op dit apparaat voor welk land de kaart laatst is ingesteld
+const MAP_COUNTRY_KEY = 'romety_map_country';
+export function getMapCountry() {
+  try { return localStorage.getItem(MAP_COUNTRY_KEY); } catch (e) { return null; }
+}
+export function setMapCountry(name) {
+  try { localStorage.setItem(MAP_COUNTRY_KEY, name); } catch (e) { /* niet erg */ }
+}
 
 function FlyToHandler({ flyToRef, onMapClick }) {
   const map = useMap();
@@ -118,6 +128,13 @@ const MapView = forwardRef(function MapView({ venues, searchPin, myCheckIn, onVe
 
   const pinIcon = useMemo(() => createPinIcon(), []);
 
+  // De kaart opent meteen op het land dat je laatst had (in plaats van eerst Nederland)
+  const initialView = useMemo(() => {
+    const saved = getMapCountry();
+    const country = saved ? getCountryByName(saved) : null;
+    return country ? { center: country.center, zoom: country.zoom } : { center: [52.3676, 4.9041], zoom: 7 };
+  }, []);
+
   return (
     <>
       <style>{`
@@ -134,8 +151,8 @@ const MapView = forwardRef(function MapView({ venues, searchPin, myCheckIn, onVe
         }
       `}</style>
       <MapContainer
-        center={[52.3676, 4.9041]}
-        zoom={7}
+        center={initialView.center}
+        zoom={initialView.zoom}
         style={{ height: '100%', width: '100%' }}
         zoomControl={false} // geen + en - knoppen; inzoomen gaat met twee vingers
       >
@@ -144,7 +161,7 @@ const MapView = forwardRef(function MapView({ venues, searchPin, myCheckIn, onVe
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 
-        <InitialViewHandler initialCenter={[52.3676, 4.9041]} initialZoom={7} />
+        <InitialViewHandler initialCenter={initialView.center} initialZoom={initialView.zoom} />
         <FlyToHandler flyToRef={flyToRef} onMapClick={onMapClick} />
         <ResizeHandler />
 

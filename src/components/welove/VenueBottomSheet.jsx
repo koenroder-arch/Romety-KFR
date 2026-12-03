@@ -159,15 +159,21 @@ export default function VenueBottomSheet({
           paddingBottom: 0,
         }}
       >
+        {/* Verlengstuk onder de sheet: nooit de kaart onderaan zien als je ver omhoog veegt */}
         <div
-          className="rounded-t-[32px] flex flex-col overflow-hidden"
+          aria-hidden
+          className="absolute left-0 right-0 pointer-events-none"
+          style={{ top: '100%', height: '100vh', background: isDark ? '#111118' : '#FFFFFF', marginTop: -1 }}
+        />
+        <div
+          className="flex flex-col overflow-hidden"
           style={{
-            background: isDark ? '#08090E' : 'rgba(255,255,255,1)',
-            backdropFilter: 'blur(40px)',
-            WebkitBackdropFilter: 'blur(40px)',
-            border: isDark ? '1.5px solid rgba(255,255,255,0.12)' : '1.5px solid rgba(0,0,0,0.08)',
-            borderRadius: '28px 28px 0 0',
-            boxShadow: 'none',
+            // Zelfde professionele sheet-stijl als "Verken Hotspots & Matches"
+            background: isDark ? '#111118' : '#FFFFFF',
+            borderRadius: '24px 24px 0 0',
+            boxShadow: isDark
+              ? '0 -8px 32px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.08)'
+              : '0 -8px 28px rgba(17,24,39,0.14), inset 0 1px 0 rgba(255,255,255,1)',
             height: sheetHeight,
           }}
         >
@@ -180,7 +186,7 @@ export default function VenueBottomSheet({
               else onSnapChange('peek');
             }}
           >
-            <div className="w-12 h-1.5 rounded-full mb-3 shadow-sm transition-transform hover:scale-115" style={{ background: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.25)' }} />
+            <div className="w-9 h-[5px] rounded-full mb-3" style={{ background: isDark ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.16)' }} />
 
             <div className="w-full px-5 pb-1 flex items-center justify-between">
               <div className="flex-1 min-w-0 pr-2">
@@ -274,7 +280,7 @@ export default function VenueBottomSheet({
                 style={{ background: GRAD, boxShadow: '0 8px 24px rgba(255,107,74,0.4)' }}
               >
                 <Navigation className="w-4 h-4" />
-                Ik ga ook naar {venue.name}
+                {trNow(`Ik ga ook naar ${venue.name}`, `I'm going to ${venue.name} too`)}
               </button>
             )}
 
