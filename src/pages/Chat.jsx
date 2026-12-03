@@ -587,7 +587,7 @@ export default function Chat() {
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => navigate(createPageUrl('Home'))}
-            className="w-9 h-9 rounded-full flex items-center justify-center pointer-events-auto transition-transform active:scale-90 border flex-shrink-0"
+            className="w-10 h-10 rounded-full flex items-center justify-center pointer-events-auto transition-transform active:scale-90 border flex-shrink-0"
             style={{ 
               background: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)',
               borderColor: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.1)'

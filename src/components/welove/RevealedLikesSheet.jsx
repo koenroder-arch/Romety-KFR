@@ -417,7 +417,7 @@ export default function RevealedLikesSheet({
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="w-9 h-9 rounded-full flex items-center justify-center pointer-events-auto transition-transform active:scale-90 border border-white/15"
+              className="w-10 h-10 rounded-full flex items-center justify-center pointer-events-auto transition-transform active:scale-90 border border-white/15"
               style={{ background: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)' }}
               title={trNow('Terug', 'Back')}
             >

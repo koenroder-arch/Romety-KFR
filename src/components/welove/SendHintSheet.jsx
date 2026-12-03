@@ -270,11 +270,11 @@ export default function SendHintSheet({
             <div className="flex items-center gap-2">
               <button
                 onClick={onClose}
-                className="w-10 h-10 -ml-1 rounded-full flex items-center justify-center text-white active:scale-90 transition-transform"
+                className="w-10 h-10 rounded-full flex items-center justify-center text-white active:scale-90 transition-transform"
                 style={{ background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)' }}
                 title={trNow('Sluiten', 'Close')}
               >
-                <ChevronLeft className="w-6 h-6" style={{ color: textMain }} />
+                <ChevronLeft className="w-5 h-5" style={{ color: textMain }} />
               </button>
               {currentInitialProfile ? (
                 <div className="ml-1">

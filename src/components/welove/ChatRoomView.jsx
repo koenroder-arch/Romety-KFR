@@ -881,7 +881,7 @@ export default function ChatRoomView({ room, currentUserEmail, otherProfile, onB
       >
         <button
           onClick={onBack}
-          className="w-9 h-9 rounded-full flex items-center justify-center pointer-events-auto active:scale-90 transition-transform border flex-shrink-0"
+          className="w-10 h-10 rounded-full flex items-center justify-center pointer-events-auto active:scale-90 transition-transform border flex-shrink-0"
           style={{ 
             background: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)',
             borderColor: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.1)'
