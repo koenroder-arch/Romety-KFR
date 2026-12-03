@@ -10,7 +10,6 @@ import { InstagramSpinner } from '@/components/welove/PullToRefreshSpinner';
 import { useLockBodyScroll } from '@/lib/useLockBodyScroll';
 import { headerGlassStyle, pageTopColor } from '@/lib/pageHeader';
 import PageHeaderTitle from '@/components/welove/PageHeaderTitle';
-import FirstTimeTip from '@/components/welove/FirstTimeTip';
 import { useLang } from '@/lib/LanguageContext';
 import { useTheme } from '@/lib/ThemeContext';
 import { T } from '@/lib/translations';
@@ -1368,13 +1367,6 @@ export default function Home() {
           </>
         )}
       </AnimatePresence>
-
-      {/* Eerste keer op Home: wat je hier vindt */}
-      <FirstTimeTip
-        id="home"
-        isDark={isDark}
-        text={trNow('Hier vind je alles op één plek: wie jou leuk vindt, je supermatches, hints, chats en stories.', 'Everything in one place: who likes you, your supermatches, hints, chats and stories.')}
-      />
 
       {/* SendHintSheet for revealed profile */}
       {hintingProfile && (
