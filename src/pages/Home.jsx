@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { supabase } from '@/api/supabaseClient';
 import { useUser } from '@/lib/useUser';
@@ -94,6 +94,16 @@ export default function Home() {
   const [superMatchProfiles, setSuperMatchProfiles] = useState([]);
   const [allDestinations, setAllDestinations] = useState([]);
   const [showSuperMatchSheet, setShowSuperMatchSheet] = useState(false);
+  // Vanuit een supermatch-melding (?supermatches=1): meteen het scherm met supermatches openen
+  const location = useLocation();
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    if (params.get('supermatches') !== '1') return;
+    setShowSuperMatchSheet(true);
+    params.delete('supermatches');
+    const rest = params.toString();
+    navigate(`${location.pathname}${rest ? `?${rest}` : ''}`, { replace: true });
+  }, [location.search]);
   const [activeLocationCount, setActiveLocationCount] = useState(0);
   const [chatUnreadCount, setChatUnreadCount] = useState(0);
   // Chatknop direct bijwerken als er een bericht binnenkomt of een chat gelezen is
@@ -368,42 +378,61 @@ export default function Home() {
       });
 
       // Bepaal voor elke partner of de chat actief/pending is, of verwijderd
+      const myEmailLower = (u.email || '').toLowerCase().trim();
       const activePartnerEmails = new Set();
-      const deletedPartnerEmails = new Set();
+      // Per partner het moment waarop de laatste beëindigde chat stopte (null = onbekend)
+      const endedChatTimeByPartner = new Map();
+      const toMs = (v) => {
+        const t = v ? new Date(v).getTime() : NaN;
+        return Number.isFinite(t) ? t : null;
+      };
       uniqueAllRooms.forEach(r => {
-        const partner = (r.user_a_email === u.email ? r.user_b_email : r.user_a_email || '').toLowerCase().trim();
+        const partner = ((r.user_a_email || '').toLowerCase().trim() === myEmailLower ? r.user_b_email : r.user_a_email || '').toLowerCase().trim();
         if (!partner) return;
         if (r.status === 'active' || r.status === 'pending') {
           activePartnerEmails.add(partner);
         } else if (r.status === 'deleted' || r.deleted_at) {
-          deletedPartnerEmails.add(partner);
+          const endedAt = toMs(r.chat_closed_at) ?? toMs(r.created_at);
+          const prev = endedChatTimeByPartner.get(partner);
+          if (!endedChatTimeByPartner.has(partner)) endedChatTimeByPartner.set(partner, endedAt);
+          else if (prev !== null && (endedAt === null || endedAt > prev)) endedChatTimeByPartner.set(partner, endedAt);
         }
       });
 
-      // Super matches
-      const iLiked = new Set(likesISent.map((l) => l && (l.to_email || '').toLowerCase().trim()).filter(Boolean));
-      const likedMe = new Set(likesIReceived.map((l) => l && (l.from_email || '').toLowerCase().trim()).filter(Boolean));
-      const mutualEmails = [...iLiked].filter((e) => {
-        if (!likedMe.has(e)) return false;
-        if (reportedEmails.has(e)) return false;
-        // Wanneer een chat met deze partner verwijderd is (voor welke reden dan ook) en er is geen actieve/pending chat,
-        // gaat de supermatch ook weg en worden eventuele likes in de database opgeruimd.
-        if (deletedPartnerEmails.has(e) && !activePartnerEmails.has(e)) {
-          Promise.resolve(supabase.from('Like').delete().match({ from_email: u.email, to_email: e })).catch(() => {});
-          Promise.resolve(supabase.from('Like').delete().match({ from_email: e, to_email: u.email })).catch(() => {});
+      // Een like hoort bij een beëindigde chat als hij van vóór het einde van die chat is.
+      // Zulke oude likes tellen niet meer mee en worden opgeruimd. Likes die daarna opnieuw
+      // zijn gegeven, zijn een nieuwe kans: die tellen gewoon mee als like of supermatch.
+      const isStaleLike = (like, partner) => {
+        if (!endedChatTimeByPartner.has(partner) || activePartnerEmails.has(partner)) return false;
+        const endedAt = endedChatTimeByPartner.get(partner);
+        const likedAt = toMs(like.created_date) ?? toMs(like.created_at);
+        if (endedAt === null || likedAt === null) return true;
+        return likedAt <= endedAt;
+      };
+      const dropStale = (likes, partnerKey) => likes.filter((l) => {
+        if (!l) return false;
+        const partner = (l[partnerKey] || '').toLowerCase().trim();
+        if (!partner) return false;
+        if (isStaleLike(l, partner)) {
+          if (l.id) Promise.resolve(supabase.from('Like').delete().eq('id', l.id)).catch(() => {});
           return false;
         }
         return true;
       });
+      const freshLikesISent = dropStale(likesISent, 'to_email');
+      const freshLikesIReceived = dropStale(likesIReceived, 'from_email');
+
+      // Super matches
+      const iLiked = new Set(freshLikesISent.map((l) => (l.to_email || '').toLowerCase().trim()).filter(Boolean));
+      const likedMe = new Set(freshLikesIReceived.map((l) => (l.from_email || '').toLowerCase().trim()).filter(Boolean));
+      const mutualEmails = [...iLiked].filter((e) => likedMe.has(e) && !reportedEmails.has(e));
       setSuperMatchCount(mutualEmails.length);
 
-      // Unmatched likes (who liked me but I haven't liked back, excluding reported & deleted partners)
-      const unmatched = likesIReceived.filter((l) => {
-        const from = l && (l.from_email || '').toLowerCase().trim();
-        if (!from) return false;
+      // Unmatched likes (who liked me but I haven't liked back, excluding reported partners and old likes)
+      const unmatched = freshLikesIReceived.filter((l) => {
+        const from = (l.from_email || '').toLowerCase().trim();
         if (iLiked.has(from)) return false;
         if (reportedEmails.has(from)) return false;
-        if (deletedPartnerEmails.has(from) && !activePartnerEmails.has(from)) return false;
         return true;
       });
       setUnmatchedLikes(unmatched);
@@ -636,7 +665,10 @@ export default function Home() {
   const revealedProfiles = useMemo(() => {
     if (!unmatchedLikes.length || !allProfiles.length) return [];
     return unmatchedLikes
-      .map((l) => allProfiles.find((p) => p.user_email === l.from_email))
+      .map((l) => {
+        const from = (l.from_email || '').toLowerCase().trim();
+        return allProfiles.find((p) => (p.user_email || '').toLowerCase().trim() === from);
+      })
       .filter(Boolean);
   }, [unmatchedLikes, allProfiles]);
 

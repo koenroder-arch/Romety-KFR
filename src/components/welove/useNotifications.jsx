@@ -7,6 +7,7 @@ import { createPageUrl } from '@/utils';
 import { toast } from 'sonner';
 import { trNow } from '@/lib/LanguageContext';
 import { dt } from '@/lib/displayText';
+import { pruneStaleMatchNotifications } from '@/lib/matchNotifications';
 
 /**
  * Meldingen van gewone chatberichten geven alleen een pop-up (niet als je die chat al open
@@ -158,9 +159,11 @@ export function useNotifications() {
     let unsubscribe = null;
 
     // Initial unread count (chatberichten tellen niet mee bij het belletje)
-    base44.entities.Notification.filter({ to_email: user.email, is_read: false }).then(notifs => {
-      setUnreadCount(notifs.filter((n) => !isChatMessageNotif(n)).length);
-    }).catch(() => {});
+    base44.entities.Notification.filter({ to_email: user.email, is_read: false })
+      .then((notifs) => pruneStaleMatchNotifications(user.email, notifs))
+      .then((notifs) => {
+        setUnreadCount(notifs.filter((n) => !isChatMessageNotif(n)).length);
+      }).catch(() => {});
 
     // Real-time subscription
     unsubscribe = base44.entities.Notification.subscribe(async (event) => {

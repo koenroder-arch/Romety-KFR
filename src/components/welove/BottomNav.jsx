@@ -159,7 +159,7 @@ export default function BottomNav({ items, currentPageName, isDark, hasActiveVen
                   <span
                     className="absolute top-0 right-0 w-2 h-2 rounded-full"
                     style={{
-                      // Goud bolletje: je gaat naar een locatie waar matches zijn
+                      // Goud bolletje: je gaat naar een locatie waar ook een supermatch is
                       background: 'linear-gradient(135deg, #FFE08A 0%, #F2B01E 100%)',
                       boxShadow: `0 0 0 1.5px ${isDark ? '#1A1A26' : '#FFFFFF'}, 0 0 6px rgba(242,176,30,0.7)`,
                     }}

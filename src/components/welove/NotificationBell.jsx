@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { createPortal } from 'react-dom';
-import { Bell, ChevronDown, ChevronUp, ChevronLeft } from 'lucide-react';
+import { Bell, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Heart } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 import { useNotifications, isChatMessageNotif } from './useNotifications';
@@ -11,6 +11,10 @@ import { nl, enGB } from 'date-fns/locale';
 import { useLang } from '@/lib/LanguageContext';
 import { dt } from '@/lib/displayText';
 import { createPageUrl } from '@/utils';
+import { pruneStaleMatchNotifications } from '@/lib/matchNotifications';
+
+// Welke supermatch-meldingen hun hartje al hebben laten stuiteren (zodat het maar één keer gebeurt)
+const BOUNCED_KEY = 'romety_supermatch_bounced';
 
 export default function NotificationBell({ isDark = true }) {
   const navigate = useNavigate();
@@ -21,6 +25,7 @@ export default function NotificationBell({ isDark = true }) {
   const [loading, setLoading] = useState(false);
   const [matchesExpanded, setMatchesExpanded] = useState(true);
   const [othersExpanded, setOthersExpanded] = useState(false);
+  const [bounceId, setBounceId] = useState(null); // supermatch-melding waarvan het hartje nu stuitert
   const { unreadCount, markAllRead } = useNotifications();
   const panelRef = useRef(null);
 
@@ -38,11 +43,23 @@ export default function NotificationBell({ isDark = true }) {
     if (!user) return;
     setLoading(true);
     try {
-      const all = (await base44.entities.Notification.filter({ to_email: user.email }, '-created_date', 100)) || [];
+      const fetched = (await base44.entities.Notification.filter({ to_email: user.email }, '-created_date', 100)) || [];
+      // Supermatch-meldingen van een supermatch die niet meer bestaat, halen we weg
+      const all = await pruneStaleMatchNotifications(user.email, fetched);
       // Gewone chatberichten horen niet bij het belletje (die gaven alleen een pop-up)
       const chatMessages = all.filter(isChatMessageNotif);
       const bellNotifs = all.filter((n) => !isChatMessageNotif(n));
       setNotifications(bellNotifs.slice(0, 30));
+      // De nieuwste supermatch laat zijn hartje één keer stuiteren, alleen als die nog nieuw (ongelezen) is
+      const newestMatch = bellNotifs.find((n) => n.type === 'match');
+      let alreadyBounced = [];
+      try { alreadyBounced = JSON.parse(localStorage.getItem(BOUNCED_KEY) || '[]'); } catch (e) { alreadyBounced = []; }
+      if (newestMatch && !newestMatch.is_read && newestMatch.id && !alreadyBounced.includes(newestMatch.id)) {
+        setBounceId(newestMatch.id);
+        try { localStorage.setItem(BOUNCED_KEY, JSON.stringify([newestMatch.id, ...alreadyBounced].slice(0, 20))); } catch (e) { /* niet erg */ }
+      } else {
+        setBounceId(null);
+      }
       setLoading(false);
       markAllRead();
 
@@ -94,7 +111,8 @@ export default function NotificationBell({ isDark = true }) {
         navigate(createPageUrl('Chat'));
       }
     } else if (n.type === 'match') {
-      navigate(createPageUrl('Matches'));
+      // Naar Home, waar het scherm met je supermatches opengaat
+      navigate(`${createPageUrl('Home')}?supermatches=1`);
     } else if (n.type?.startsWith('game')) {
       navigate(createPageUrl('Games'));
     } else if (n.type === 'hint') {
@@ -247,29 +265,67 @@ export default function NotificationBell({ isDark = true }) {
                                 transition={{ duration: 0.2, ease: 'easeOut' }}
                                 className="overflow-hidden"
                               >
-                                <div className="flex flex-col gap-2 pt-2.5">
+                                <div className="flex flex-col gap-2.5 pt-2.5">
+                                  {/* Nooit een naam tonen: alleen dat er een supermatch is */}
                                   {matchNotifs.map((n) => (
-                                    <div
+                                    <button
                                       key={n.id}
-                                      className="flex items-center justify-between gap-3 px-5 py-4 rounded-2xl border transition-all duration-200 select-none cursor-default"
-                                      style={{ 
-                                        background: n.is_read 
-                                          ? (isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.01)') 
-                                          : (isDark ? 'rgba(234,63,211,0.06)' : 'rgba(234,63,211,0.03)'),
+                                      type="button"
+                                      onClick={() => handleNotificationClick(n)}
+                                      className="relative w-full flex items-center gap-3.5 pl-3.5 pr-3 py-3.5 rounded-2xl border text-left overflow-hidden select-none active:scale-[0.98] transition-transform duration-200"
+                                      style={{
+                                        background: isDark
+                                          ? 'linear-gradient(135deg, rgba(255,75,114,0.14) 0%, rgba(234,63,211,0.12) 55%, rgba(142,84,233,0.12) 100%)'
+                                          : 'linear-gradient(135deg, rgba(255,75,114,0.08) 0%, rgba(234,63,211,0.07) 55%, rgba(142,84,233,0.07) 100%)',
                                         borderColor: n.is_read
-                                          ? (isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.03)')
-                                          : (isDark ? 'rgba(234,63,211,0.18)' : 'rgba(234,63,211,0.09)')
+                                          ? (isDark ? 'rgba(234,63,211,0.18)' : 'rgba(234,63,211,0.14)')
+                                          : (isDark ? 'rgba(234,63,211,0.45)' : 'rgba(234,63,211,0.35)'),
+                                        boxShadow: n.is_read ? 'none' : '0 6px 22px rgba(234,63,211,0.18)',
                                       }}
                                     >
+                                      {/* Icoon: hartje in een zacht Romety-verloop */}
+                                      <div
+                                        className="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center"
+                                        style={{
+                                          background: isDark
+                                            ? 'linear-gradient(135deg, rgba(255,75,114,0.22) 0%, rgba(234,63,211,0.22) 100%)'
+                                            : 'linear-gradient(135deg, rgba(255,75,114,0.14) 0%, rgba(234,63,211,0.14) 100%)',
+                                          border: `1px solid ${isDark ? 'rgba(234,63,211,0.3)' : 'rgba(234,63,211,0.22)'}`,
+                                        }}
+                                      >
+                                        <motion.div
+                                          initial={false}
+                                          animate={bounceId === n.id
+                                            ? { y: [0, -7, 0, -5, 0, -3, 0, -1.5, 0], scale: [1, 1.15, 0.95, 1.1, 0.97, 1.05, 1, 1.02, 1] }
+                                            : { y: 0, scale: 1 }}
+                                          transition={bounceId === n.id
+                                            ? { duration: 3, ease: 'easeOut', delay: 0.35 }
+                                            : { duration: 0 }}
+                                          className="flex items-center justify-center"
+                                        >
+                                          <Heart className="w-[22px] h-[22px]" style={{ color: '#EA3FD3' }} fill="currentColor" fillOpacity={0.85} strokeWidth={0} />
+                                        </motion.div>
+                                      </div>
+
                                       <div className="flex-1 min-w-0">
-                                        <p className="text-[15px] font-extrabold text-white">
-                                          {tr('Nieuwe supermatch! 🎉', 'New supermatch! 🎉')}
+                                        <div className="flex items-center gap-2">
+                                          <p className="text-[15px] font-extrabold truncate" style={{ color: textMain }}>
+                                            {tr('Nieuwe supermatch', 'New supermatch')}
+                                          </p>
+                                          {!n.is_read && (
+                                            <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: '#EA3FD3' }} />
+                                          )}
+                                        </div>
+                                        <p className="text-[13px] leading-snug mt-0.5" style={{ color: textSub }}>
+                                          {tr('Jullie vinden elkaar leuk. Tik om je supermatch te bekijken.', 'You like each other. Tap to see your supermatch.')}
                                         </p>
-                                        <p className="text-[11px] text-white/40 mt-1">
+                                        <p className="text-[11px] mt-1 font-medium" style={{ color: textSub }}>
                                           {n.created_date ? format(new Date(n.created_date), 'd MMM · HH:mm', { locale: isEn ? enGB : nl }) : ''}
                                         </p>
                                       </div>
-                                    </div>
+
+                                      <ChevronRight className="w-5 h-5 flex-shrink-0" style={{ color: '#EA3FD3' }} />
+                                    </button>
                                   ))}
                                 </div>
                               </motion.div>

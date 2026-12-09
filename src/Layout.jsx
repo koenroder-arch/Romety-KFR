@@ -3,7 +3,7 @@ import { MapPin, Heart, User, Home } from 'lucide-react';
 import { Toaster } from '@/components/ui/sonner';
 import BottomNav from '@/components/welove/BottomNav';
 import AppIntro from '@/components/welove/AppIntro';
-import { countVenueMatches } from '@/lib/venueMatches';
+import { countVenueSuperMatches } from '@/lib/venueMatches';
 import { useNotifications } from '@/components/welove/useNotifications';
 import { useLang } from '@/lib/LanguageContext';
 import { useTheme } from '@/lib/ThemeContext';
@@ -53,8 +53,8 @@ export default function Layout({ children, currentPageName }) {
     }
   }, [currentPageName, isDark]);
 
-  // Rood bolletje op het hartje (Matches): verschijnt als je op "Ik ga hierheen" tikt en blijft
-  // 1 minuut staan, maar alleen als er bij die venue matches zijn. Verdwijnt eerder als de venue
+  // Goud bolletje op het hartje (Matches): verschijnt als je op "Ik ga hierheen" tikt en blijft
+  // 1 minuut staan, maar alleen als een supermatch ook bij die venue is. Verdwijnt eerder als de venue
   // in die minuut wordt verwijderd of verloopt.
   const VENUE_DOT_MS = 60 * 1000;
   const VENUE_DOT_KEY = 'romety_venue_dot_until';
@@ -77,8 +77,8 @@ export default function Layout({ children, currentPageName }) {
           if (isMounted) setHasActiveVenue(false);
           return;
         }
-        // Alleen een bolletje als er bij jouw venue echt matches zijn (zelfde regels als de Matches-pagina)
-        const matchCount = await countVenueMatches(email).catch(() => 0);
+        // Alleen een bolletje als een supermatch (wederzijdse like) ook bij jouw venue is
+        const matchCount = await countVenueSuperMatches(email).catch(() => 0);
         if (!isMounted) return;
         setHasActiveVenue(matchCount > 0);
         // Na de minuut automatisch weghalen
@@ -89,7 +89,7 @@ export default function Layout({ children, currentPageName }) {
     // "Ik ga hierheen" aangeklikt: bolletje 1 minuut tonen
     const handleActivated = () => {
       try { localStorage.setItem(VENUE_DOT_KEY, String(Date.now() + VENUE_DOT_MS)); } catch (e) {}
-      // Niet meteen tonen: eerst controleren of er bij deze venue matches zijn
+      // Niet meteen tonen: eerst controleren of er een supermatch bij deze venue is
       checkVenue();
     };
 

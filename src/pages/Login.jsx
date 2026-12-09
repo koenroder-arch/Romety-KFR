@@ -18,6 +18,26 @@ import { motion, AnimatePresence } from 'framer-motion';
 // (Authentication → Users → Add user, met "Auto Confirm User"). Het wachtwoord staat niet in de code.
 const REVIEW_EMAIL = 'review@romety.eu';
 
+// Supabase geeft bij te veel aanvragen een Engelse foutmelding ("email rate limit exceeded",
+// of "you can only request this after 45 seconds"). Die vertalen we naar een nette melding.
+// De limiet voor e-mails telt per uur; noemt Supabase zelf een aantal seconden, dan tonen we dat.
+function rateLimitMessage(err, lang) {
+  const msg = String(err?.message || '');
+  const code = String(err?.code || '');
+  const isRateLimit = err?.status === 429 || /rate_limit/i.test(code) || /rate limit|too many requests|only request this after/i.test(msg);
+  if (!isRateLimit) return null;
+  const secMatch = msg.match(/after (\d+) seconds?/i);
+  if (secMatch) {
+    const s = parseInt(secMatch[1], 10);
+    return lang === 'nl'
+      ? `Je maximale aantal aanvragen is bereikt. Probeer het over ${s} ${s === 1 ? 'seconde' : 'seconden'} nog eens.`
+      : `You've reached the maximum number of requests. Please try again in ${s} ${s === 1 ? 'second' : 'seconds'}.`;
+  }
+  return lang === 'nl'
+    ? 'Je maximale aantal aanvragen is bereikt. Probeer het over 1 uur nog eens.'
+    : "You've reached the maximum number of requests. Please try again in 1 hour.";
+}
+
 export default function Login() {
   const { lang } = useLang();
   const { theme } = useTheme();
@@ -337,7 +357,7 @@ export default function Login() {
       console.warn('verifyOtp error:', err);
       setMessage({
         type: 'error',
-        text: err.message || (lang === 'nl' ? 'De verificatiecode is onjuist of verlopen.' : 'The verification code is incorrect or expired.')
+        text: rateLimitMessage(err, lang) || err.message || (lang === 'nl' ? 'De verificatiecode is onjuist of verlopen.' : 'The verification code is incorrect or expired.')
       });
     } finally {
       setVerifyingOtp(false);
@@ -389,7 +409,7 @@ export default function Login() {
         text: lang === 'nl' ? 'Nieuwe verificatiecode verstuurd naar je e-mail!' : 'New verification code sent to your email!' 
       });
     } catch (err) {
-      setMessage({ type: 'error', text: err.message || t.errorTitle });
+      setMessage({ type: 'error', text: rateLimitMessage(err, lang) || err.message || t.errorTitle });
     } finally {
       setLoading(false);
     }
@@ -526,7 +546,7 @@ export default function Login() {
         setWaitingForVerification(true);
       }
     } catch (err) {
-      setMessage({ type: 'error', text: err.message || t.errorTitle });
+      setMessage({ type: 'error', text: rateLimitMessage(err, lang) || err.message || t.errorTitle });
     } finally {
       setLoading(false);
     }

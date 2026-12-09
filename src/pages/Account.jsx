@@ -9,6 +9,7 @@ import { useUser } from '@/lib/useUser';
 import BlockedUsersSheet from '@/components/welove/BlockedUsersSheet';
 import { getNotificationsEnabled, saveNotificationsEnabled } from '@/components/welove/useNotifications';
 import { useLockBodyScroll } from '@/lib/useLockBodyScroll';
+import { usePhotoReorder, moveItem } from '@/lib/usePhotoReorder';
 import { headerGlassStyle, pageTopColor } from '@/lib/pageHeader';
 import PageHeaderTitle from '@/components/welove/PageHeaderTitle';
 import { openAppIntro } from '@/components/welove/AppIntro';
@@ -510,6 +511,37 @@ export default function Account() {
       toast.error(trNow('Kan foto niet verwijderen', 'Could not remove photo'));
     }
   };
+
+  // Foto versleept naar een andere plek: nieuwe volgorde meteen tonen en opslaan
+  const handlePhotoReorder = async (from, to) => {
+    if (!myProfile) return;
+    const previousPhotos = getProfilePhotos(myProfile);
+    const previousPrimary = myProfile.photo_url || previousPhotos[0] || null;
+    const updatedPhotos = moveItem(previousPhotos, from, to);
+    const primaryPhoto = updatedPhotos[0] || null;
+    setMyProfile(p => ({ ...p, photos: updatedPhotos, photo_url: primaryPhoto }));
+    setForm(f => ({ ...f, photos: updatedPhotos }));
+    try {
+      await base44.entities.UserProfile.update(myProfile.id, {
+        photos: updatedPhotos,
+        photo_url: primaryPhoto
+      });
+      toast.success(to === 0
+        ? trNow('Nieuwe hoofdfoto ingesteld 📸', 'New main photo set 📸')
+        : trNow('Volgorde van je foto\'s opgeslagen', 'Photo order saved'));
+    } catch (err) {
+      console.error('Reorder photos error:', err);
+      setMyProfile(p => ({ ...p, photos: previousPhotos, photo_url: previousPrimary }));
+      setForm(f => ({ ...f, photos: previousPhotos }));
+      toast.error(trNow('Kon de volgorde niet opslaan. Probeer het opnieuw.', 'Could not save the order. Please try again.'));
+    }
+  };
+  const photoCount = getProfilePhotos(myProfile).length;
+  const { drag: photoDrag, getSlotProps: getPhotoSlotProps, getSlotStyle: getPhotoSlotStyle } = usePhotoReorder({
+    count: photoCount,
+    onMove: handlePhotoReorder,
+    disabled: uploading || photoCount < 2,
+  });
 
   // Initiates checkmark click -> validates min 3 traits & interests before confirmation
   const handleInitiateSave = () => {
@@ -1110,6 +1142,11 @@ export default function Account() {
                 Max. 3 foto's
               </span>
             </div>
+            {photoCount > 1 && (
+              <p className="text-[10px] font-semibold -mt-1 mb-2.5" style={{ color: textSub }}>
+                {trNow('Houd een foto vast en sleep hem om de volgorde te veranderen', 'Hold a photo and drag it to change the order')}
+              </p>
+            )}
 
             {/* 3 Photo Slots Grid */}
             <div className="grid grid-cols-3 gap-2.5">
@@ -1117,22 +1154,34 @@ export default function Account() {
                 const photos = getProfilePhotos(myProfile);
                 const photoUrl = photos[slotIdx];
                 const isFirst = slotIdx === 0;
+                const isDragged = photoDrag?.from === slotIdx;
 
                 return (
-                  <div 
-                    key={slotIdx} 
-                    className="relative aspect-[3/4] rounded-2xl overflow-hidden border transition-all"
+                  <div
+                    key={slotIdx}
+                    {...getPhotoSlotProps(slotIdx, !!photoUrl)}
+                    className="relative aspect-[3/4] rounded-2xl overflow-hidden border select-none"
                     style={{
                       background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)',
-                      borderColor: photoUrl 
-                        ? (isDark ? 'rgba(255,75,114,0.4)' : 'rgba(255,75,114,0.3)')
-                        : (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'),
-                      borderStyle: photoUrl ? 'solid' : 'dashed'
+                      borderColor: isDragged
+                        ? '#FF4B72'
+                        : photoUrl
+                          ? (isDark ? 'rgba(255,75,114,0.4)' : 'rgba(255,75,114,0.3)')
+                          : (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'),
+                      borderStyle: photoUrl ? 'solid' : 'dashed',
+                      WebkitTouchCallout: 'none',
+                      WebkitUserSelect: 'none',
+                      cursor: photoUrl && photoCount > 1 ? 'grab' : 'default',
+                      position: 'relative',
+                      willChange: photoDrag ? 'transform' : 'auto',
+                      // Tijdens het slepen: de vastgehouden foto ligt bovenop en de andere
+                      // schuiven al naar de plek waar ze komen als je loslaat
+                      ...getPhotoSlotStyle(slotIdx),
                     }}
                   >
                     {photoUrl ? (
                       <>
-                        <img src={photoUrl} alt={`${trNow('Foto', 'Photo')} ${slotIdx + 1}`} className="w-full h-full object-cover select-none" />
+                        <img src={photoUrl} alt={`${trNow('Foto', 'Photo')} ${slotIdx + 1}`} draggable={false} className="w-full h-full object-cover select-none pointer-events-none rounded-2xl" />
                         
                         {/* Slot Badge */}
                         <div className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-black/60 backdrop-blur-sm text-[9px] font-bold text-white shadow">

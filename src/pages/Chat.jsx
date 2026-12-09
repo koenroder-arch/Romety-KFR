@@ -472,6 +472,19 @@ export default function Chat() {
     setActiveRoom(room);
   };
 
+  // Een uitnodiging die jij nog moet accepteren opent niet direct als chat: je komt in de lijst
+  // bij 'Uitnodigingen', waar je kunt accepteren of weigeren.
+  const isInviteForMe = (room) =>
+    room?.status === 'pending' &&
+    (room.user_b_email || '').toLowerCase().trim() === (user?.email || '').toLowerCase().trim();
+
+  const showInviteInList = (roomId) => {
+    setSearchParams({}, { replace: true });
+    setTimeout(() => {
+      document.getElementById(`chat-invite-${roomId}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 150);
+  };
+
   // Auto-open room if specified in query params
   useEffect(() => {
     if (!roomIdFromUrl || !user) return;
@@ -482,6 +495,10 @@ export default function Chat() {
       if (found.status === 'deleted') {
         toast.info(trNow('Deze chat is beëindigd en kan niet meer geopend worden.', 'This chat has ended and can no longer be opened.'));
         setSearchParams({}, { replace: true });
+        return;
+      }
+      if (isInviteForMe(found)) {
+        showInviteInList(found.id);
         return;
       }
       handleOpenRoom(found);
@@ -499,6 +516,11 @@ export default function Chat() {
               if (profs && profs[0]) {
                 setProfiles(prev => ({ ...prev, [otherEmail]: profs[0] }));
               }
+            }
+            if (isInviteForMe(room)) {
+              setRooms(prev => (prev.some(r => r.id === room.id) ? prev : [room, ...prev]));
+              showInviteInList(room.id);
+              return;
             }
             handleOpenRoom(room);
           }
@@ -642,6 +664,7 @@ export default function Chat() {
                     return (
                       <div
                         key={room.id}
+                        id={`chat-invite-${room.id}`}
                         className="rounded-2xl overflow-hidden"
                         style={{
                           background: isDark ? 'rgba(255,75,114,0.08)' : '#FFFFFF',

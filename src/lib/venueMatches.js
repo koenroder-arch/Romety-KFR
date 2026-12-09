@@ -1,4 +1,5 @@
 import { base44 } from '@/api/base44Client';
+import { supabase } from '@/api/supabaseClient';
 import { isMatch } from '@/lib/matchUtils';
 import { fetchReportedEmails } from '@/lib/reportUtils';
 import { fetchActiveCheckIns, fetchActiveDestinations, fetchProfilesForCountry } from '@/lib/dataQueries';
@@ -51,4 +52,55 @@ export async function countVenueMatches(email) {
     presentEmails.has(p.user_email) &&
     isMatch(myProf, p)
   ).length;
+}
+
+/**
+ * Telt hoeveel van je supermatches (jullie hebben elkaar allebei geliked) bij dezelfde locatie
+ * zijn als jij: ingecheckt, of met "Ik ga hierheen" op weg. Gerapporteerde mensen tellen niet mee.
+ * Geeft 0 terug als je zelf geen actieve locatie hebt.
+ */
+export async function countVenueSuperMatches(email) {
+  if (!email) return 0;
+  const me = email.toLowerCase().trim();
+  const now = new Date().toISOString();
+  const isActive = (v) => v && (!v.expires_at || v.expires_at > now);
+  const norm = (e) => (e || '').toLowerCase().trim();
+
+  const [myCheckIns, myDests, likesISent, likesIReceived, reportedEmails] = await Promise.all([
+    base44.entities.VenueCheckIn.filter({ user_email: me }),
+    base44.entities.UserDestination.filter({ user_email: me }),
+    base44.entities.Like.filter({ from_email: me }),
+    base44.entities.Like.filter({ to_email: me }),
+    fetchReportedEmails(me),
+  ]);
+  const myLocation = myCheckIns.find(isActive) || myDests.find((d) => d.status === 'active' && isActive(d));
+  if (!myLocation) return 0;
+
+  const likedMe = new Set(likesIReceived.map((l) => norm(l.from_email)).filter(Boolean));
+  const reported = new Set([...reportedEmails].map(norm));
+  const superMatches = [...new Set(likesISent.map((l) => norm(l.to_email)))]
+    .filter((e) => e && e !== me && likedMe.has(e) && !reported.has(e));
+  if (superMatches.length === 0) return 0;
+
+  const myVenueId = myLocation.venue_id;
+  const vName = norm(myLocation.venue_name);
+  const sameVenue = (v) => {
+    if (myVenueId) return v.venue_id === myVenueId;
+    const db = norm(v.venue_name);
+    return !!vName && !!db && (db.includes(vName) || vName.includes(db));
+  };
+
+  // Alleen de locaties van je supermatches opvragen
+  const [theirCheckIns, theirDests] = await Promise.all([
+    supabase.from('VenueCheckIn').select('user_email, venue_id, venue_name, expires_at').in('user_email', superMatches),
+    supabase.from('UserDestination').select('user_email, venue_id, venue_name, expires_at, status').in('user_email', superMatches),
+  ]);
+  if (theirCheckIns.error) throw theirCheckIns.error;
+  if (theirDests.error) throw theirDests.error;
+
+  const present = new Set([
+    ...(theirCheckIns.data || []).filter((c) => isActive(c) && sameVenue(c)).map((c) => norm(c.user_email)),
+    ...(theirDests.data || []).filter((d) => d.status === 'active' && isActive(d) && sameVenue(d)).map((d) => norm(d.user_email)),
+  ]);
+  return superMatches.filter((e) => present.has(e)).length;
 }
